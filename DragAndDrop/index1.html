@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Drag and Drop v1</title>
+<style>
+  .box { width: 100px; height: 100px; background: steelblue; position: absolute; cursor: grab; color: white; display: flex; align-items: center; justify-content: center; user-select: none; }
+</style>
+</head>
+<body>
+<div class="box" style="top: 50px; left: 50px;">Об'єкт 1</div>
+<div class="box" style="top: 50px; left: 200px;">Об'єкт 2</div>
+<div class="box" style="top: 50px; left: 350px;">Об'єкт 3</div>
+<script>
+  document.querySelectorAll('.box').forEach(el => {
+    el.onmousedown = e => {
+      let shiftX = e.clientX - el.getBoundingClientRect().left;
+      let shiftY = e.clientY - el.getBoundingClientRect().top;
+      function moveAt(pageX, pageY) {
+        el.style.left = pageX - shiftX + 'px';
+        el.style.top = pageY - shiftY + 'px';
+      }
+      function onMouseMove(e) { moveAt(e.pageX, e.pageY); }
+      document.addEventListener('mousemove', onMouseMove);
+      document.onmouseup = () => {
+        document.removeEventListener('mousemove', onMouseMove);
+        document.onmouseup = null;
+      };
+    };
+  });
+</script>
+</body>
+</html>
