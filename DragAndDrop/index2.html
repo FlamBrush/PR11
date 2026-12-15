@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Drag and Drop v2</title>
+<style>
+  .item { position: absolute; cursor: grab; user-select: none; }
+  .square { width: 110px; height: 110px; background: rgba(255, 0, 0, 0.5); top: 60px; left: 60px; }
+  .circle { width: 110px; height: 110px; border-radius: 50%; background: rgba(0, 128, 255, 0.5); top: 60px; left: 220px; }
+  .triangle { width: 0; height: 0; border-left: 60px solid transparent; border-right: 60px solid transparent; border-bottom: 110px solid rgba(0, 200, 80, 0.5); top: 60px; left: 380px; }
+</style>
+</head>
+<body>
+<div class="item square"></div>
+<div class="item circle"></div>
+<div class="item triangle"></div>
+<script>
+  document.querySelectorAll('.item').forEach(el => {
+    el.onmousedown = e => {
+      let shiftX = e.clientX - el.getBoundingClientRect().left;
+      let shiftY = e.clientY - el.getBoundingClientRect().top;
+      function onMouseMove(e) {
+        el.style.left = e.pageX - shiftX + 'px';
+        el.style.top = e.pageY - shiftY + 'px';
+      }
+      document.addEventListener('mousemove', onMouseMove);
+      document.onmouseup = () => {
+        document.removeEventListener('mousemove', onMouseMove);
+        document.onmouseup = null;
+      };
+    };
+  });
+</script>
+</body>
+</html>
